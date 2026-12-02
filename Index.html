@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean King · John's Desk (test)</title>
+<style>
+:root{--navy:#0d2b45;--navy2:#173f63;--teal:#0f8b8d;--bg:#f4f6f8;--card:#fff;--line:#e2e7ec;--ink:#1c2733;--mute:#66768a;
+--red:#c0392b;--redbg:#fdecea;--amber:#b9770e;--ambbg:#fef5e7;--green:#1e8449;--grnbg:#e9f7ef;--blue:#1f618d;--blubg:#eaf2f8;--grey:#7f8c8d;--grybg:#f2f3f4}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}
+.hidden{display:none!important}
+header{background:var(--navy);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
+header h1 small{font-weight:400;opacity:.75;margin-left:6px}
+header .sp{flex:1}
+header .who{font-size:13px;opacity:.85}
+header button.link{background:none;border:0;color:#9fd3ff;cursor:pointer;padding:0 0 0 8px}
+.datebox{display:flex;align-items:center;gap:6px;background:var(--navy2);border-radius:8px;padding:4px 8px}
+.datebox label{font-size:12px;opacity:.8}
+.datebox input{border:0;border-radius:6px;padding:4px 6px}
+nav{display:flex;gap:2px;padding:0 18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:52px;z-index:4;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px;cursor:pointer;color:var(--mute);font-weight:600;white-space:nowrap}
+nav button.on{color:var(--navy);border-bottom-color:var(--teal)}
+nav .badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;margin-left:4px;line-height:18px}
+main{max-width:1180px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px}
+.card h3{font-size:14px;margin:0 0 6px}
+.muted{color:var(--mute)}
+.small{font-size:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:default}
+.tile.click{cursor:pointer}
+.tile.click:hover{border-color:var(--teal)}
+.tile .n{font-size:24px;font-weight:700}
+.tile .l{font-size:12px;color:var(--mute)}
+.tile.red .n{color:var(--red)}.tile.amber .n{color:var(--amber)}.tile.green .n{color:var(--green)}.tile.blue .n{color:var(--blue)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #f1b9b3}
+input[type=text],input[type=password],input[type=number],input[type=search],select{border:1px solid #cfd8e0;border-radius:7px;padding:7px 9px;background:#fff}
+input[type=number]{width:80px}
+.filecard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.filecard .t{font-weight:650;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#ccd3da;display:inline-block}
+.dot.ok{background:var(--green)}.dot.warn{background:var(--amber)}.dot.bad{background:var(--red)}
+.drop{border:2px dashed #b9c6d2;border-radius:12px;padding:26px;text-align:center;background:#fafcfd;cursor:pointer;transition:.15s}
+.drop.over{border-color:var(--teal);background:#eefafa}
+.drop b{color:var(--navy)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 11px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--grnbg);color:var(--green)}
+.tag.qty,.tag.price{background:var(--ambbg);color:var(--amber)}
+.tag.missing_sw,.tag.nocus_sw,.tag.short{background:var(--redbg);color:var(--red)}
+.tag.extra_sw,.tag.nocus_dp,.tag.low,.tag.weighed{background:var(--blubg);color:var(--blue)}
+.tag.zero,.tag.none,.tag.nocount{background:var(--grybg);color:var(--grey)}
+.tag.done{background:var(--grnbg);color:var(--green)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600;background:#fafbfc}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.isdone td{opacity:.5}
+tr.isdone td.act{opacity:1}
+.cus{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:12px;overflow:hidden}
+.cus .hd{padding:10px 14px;background:#fbfcfd;border-bottom:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.cus .hd .nm{font-weight:700}
+.cus .note{padding:8px 14px;background:#fffbea;border-bottom:1px solid var(--line);font-size:13px}
+.cus .banner{padding:8px 14px;font-weight:600}
+.cus .banner.red{background:var(--redbg);color:var(--red)}
+.cus .banner.blue{background:var(--blubg);color:var(--blue)}
+.cus table th{position:static}
+.diff{font-weight:700}
+.diff.neg{color:var(--red)}.diff.pos{color:var(--blue)}
+.center{min-height:80vh;display:flex;align-items:center;justify-content:center}
+.login{width:340px}
+.login label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+.login input,.login select{width:100%}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.warnbox{background:var(--ambbg);border:1px solid #f5d9a8;color:#7d5208;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:13px}
+.okbox{background:var(--grnbg);border:1px solid #b7e2c6;color:#1b5e37;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:13px}
+.bar{height:8px;background:#e8edf1;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.howto li{margin:3px 0}
+nav button.det{font-weight:500;font-size:13px}
+nav:not(.full) button.dt{display:none}
+#sToday{max-width:860px;margin:0 auto}
+.step{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.step .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.step.done .num{background:var(--green)}
+.step.wait{opacity:.6}.step.wait .num{background:#b8c3cc}
+.step .body{flex:1;min-width:0}
+.step h2{font-size:17px;margin:4px 0 8px}
+.tks{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tk{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;flex:1;min-width:160px}
+.tk .ic{font-size:16px;color:#b8c3cc;line-height:1.2}
+.tk.ok{border-color:#b7e2c6;background:#f6fcf8}.tk.ok .ic{color:var(--green)}
+.drop.slim{padding:10px;font-size:13px;color:var(--mute)}
+.item{display:flex;gap:12px;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:10px 12px;margin-bottom:8px;align-items:flex-start}
+.item.isdone{border-left-color:var(--green);opacity:.6}
+.item .txt{flex:1;min-width:0}
+.item .who{font-weight:600;margin-bottom:2px}
+.item .todo{color:var(--teal);font-weight:600;margin-top:4px}
+.item .nt{background:#fffbea;border-radius:6px;padding:3px 8px;margin-top:4px;font-size:13px}
+.item .act{text-align:right;min-width:90px}
+.item .btn{padding:9px 18px}
+button.link{background:none;border:0;color:var(--teal);cursor:pointer;padding:4px 0;font-size:13px}
+details summary{cursor:pointer;color:var(--teal);margin-top:4px}
+table.mini td{padding:3px 6px;font-size:13px}
+table.veg input{width:70px;font-weight:700}
+select.life{border:1px solid #cfd8e0;border-radius:6px;padding:1px 4px;font-size:12px;background:#fff}
+@media (max-width:700px){main{padding:10px}nav{top:0;position:static}th{position:static}header{position:static}}
+@media print{header,nav,.noprint{display:none!important}main{padding:0}.card,.cus{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div id="vSetup" class="center hidden"><div class="card login">
+  <h2>Set up John's Desk</h2>
+  <p class="muted small">First time only. This person becomes the admin and can add other people later.</p>
+  <label>Your name</label><input id="suName" type="text" value="John T" autocomplete="off">
+  <label>Choose a PIN (4 to 8 digits)</label><input id="suPin" type="password" inputmode="numeric" autocomplete="new-password">
+  <div style="margin-top:14px"><button class="btn" id="suGo">Set up</button></div>
+  <div class="err" id="suErr"></div>
+</div></div>
+
+<div id="vLogin" class="center hidden"><div class="card login">
+  <h2>Ocean King · John's Desk</h2>
+  <p class="muted small">Reconciliation and veg ordering</p>
+  <label>Name</label><select id="liName"></select>
+  <label>PIN</label><input id="liPin" type="password" inputmode="numeric" autocomplete="current-password">
+  <div style="margin-top:14px"><button class="btn" id="liGo">Log in</button></div>
+  <div class="err" id="liErr"></div>
+</div></div>
+
+<div id="vApp" class="hidden">
+<header>
+  <h1>Ocean King <small>John's Desk · TEST – stock count: drop the stock check Excel; data stays in this browser</small></h1>
+  <div class="datebox"><label for="date">Delivery day</label><input type="date" id="date"></div>
+  <div class="sp"></div>
+  <div class="who"><span id="whoName"></span><button class="link" id="logout">Log out</button></div>
+</header>
+<nav id="tabs">
+  <button data-v="today" class="on">Today</button>
+  <span class="sp" style="flex:1"></span>
+  <button id="detTog" class="det">Full detail ▸</button>
+  <button data-v="rec" class="dt">Reconcile <span class="badge hidden" id="bRec"></span></button>
+  <button data-v="veg" class="dt">Veg order <span class="badge hidden" id="bVeg"></span></button>
+  <button data-v="set" id="tabSet" class="dt">Settings</button>
+</nav>
+<main>
+  <section id="sToday"></section>
+  <section id="sRec" class="hidden"></section>
+  <section id="sVeg" class="hidden"></section>
+  <section id="sSet" class="hidden"></section>
+</main>
+</div>
+<input type="file" id="fileIn" multiple accept=".csv,.xlsx,.xls,text/csv" class="hidden">
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ================= basics ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const lsSet = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const num = v => { if (v === null || v === undefined || v === "") return null; const n = Number(String(v).replace(/[£,\s]/g, "")); return isFinite(n) ? n : null; };
+const money = v => v === null || v === undefined ? "" : "£" + Number(v).toFixed(2);
+const fmt = v => v === null || v === undefined || v === "" ? "" : (Math.round(v * 100) / 100).toString();
+const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const nice = iso => { if (!iso) return ""; const d = new Date(iso + (iso.length === 10 ? "T12:00:00" : "")); return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); };
+const niceTime = iso => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+let toastT;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
+
+const SALES_SEED = null; /* public copy: no sales history inside */
+const S = { auth: lsGet("okrec.auth"), view: "today", date: null, day: null, R: null, V: null, stock: null,
+  recFilter: "problems", recQ: "", openCus: new Set(), vegFilter: "action", vegQ: "", dates: [] };
+
+/* ===== TEST VERSION: no server. Everything is kept in this browser only. ===== */
+const LDB = (() => {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem("okrec.local") || "null"); } catch {}
+  d = d || { files: {}, checks: {}, keep: {}, orders: {}, settings: { veg_groups: "176" }, log: [] };
+  const save = () => { try { localStorage.setItem("okrec.local", JSON.stringify(d)); } catch { /* too big for browser storage: keep in memory for this session */ } };
+  return { d, save };
+})();
+async function api(method, path, body) {
+  const d = LDB.d, u = new URL(path, "http://x"), p = u.pathname, now = new Date().toISOString(), who = "Abhit (test)";
+  const log = (date, what) => { d.log.unshift({ at: now, by_name: who, date, what }); d.log = d.log.slice(0, 100); };
+  await new Promise(r => setTimeout(r, 0));
+  if (p === "/api/state") return { setup: true, names: [who] };
+  if (p === "/api/logout") return { ok: true };
+  if (p === "/api/dates") { const files = []; for (const k in d.files) { const [date, kind] = k.split("|"); files.push({ date, kind, n: d.files[k].n, by_name: who, at: d.files[k].at }); } return { files }; }
+  if (p === "/api/day") {
+    const date = u.searchParams.get("date"), files = {};
+    for (const k in d.files) { const [dt, kind] = k.split("|"); if (dt === date && kind !== "stock") files[kind] = d.files[k]; }
+    const sk = Object.keys(d.files).filter(k => k.endsWith("|stock") && k.split("|")[0] <= date).sort().reverse().slice(0, 3);
+    if (sk.length) files.stock = { ...d.files[sk[0]], rows: sk.flatMap(k => d.files[k].rows) };
+    return { date, files, checks: d.checks[date] || {}, keep: d.keep, orders: d.orders[date] || {}, groups: d.settings.veg_groups, feed: false };
+  }
+  if (p === "/api/file") { d.files[body.date + "|" + body.kind] = { name: body.name, n: body.rows.length, by: who, at: now, rows: body.rows }; log(body.date, "Uploaded " + body.kind); LDB.save(); return { ok: true }; }
+  if (p === "/api/file/remove") { delete d.files[body.date + "|" + body.kind]; LDB.save(); return { ok: true }; }
+  if (p === "/api/check") {
+    const c = d.checks[body.date] = d.checks[body.date] || {};
+    for (const k of body.keys || [body.key]) { if (body.done) c[k] = { note: body.note, by: who, at: now }; else delete c[k]; }
+    LDB.save(); return { ok: true };
+  }
+  if (p === "/api/keep") { if (body.qty === "" || body.qty === null) delete d.keep[body.code]; else d.keep[body.code] = Number(body.qty); LDB.save(); return { ok: true }; }
+  if (p === "/api/order") { const o = d.orders[body.date] = d.orders[body.date] || {}; if (body.qty === "" || body.qty === null) delete o[body.code]; else o[body.code] = { qty: Number(body.qty), by: who, at: now }; LDB.save(); return { ok: true }; }
+  if (p === "/api/stock") return { source: "none" };
+  if (p === "/api/history") {
+    const to = u.searchParams.get("to"), from = new Date(new Date(to + "T12:00:00Z").getTime() - 63 * 86400000).toISOString().slice(0, 10);
+    const rows = [], days = [];
+    for (const k in d.files) { const [dt, kind] = k.split("|"); if (kind !== "swords" || dt < from || dt >= to) continue; days.push(dt); const tot = {}; for (const r of d.files[k].rows) tot[r.code] = (tot[r.code] || 0) + r.qty + (r.split || 0) / (r.pack || 1); for (const c in tot) rows.push({ date: dt, code: c, qty: tot[c] }); }
+    return { rows, days };
+  }
+  if (p === "/api/settings") { if (method === "POST") { Object.assign(d.settings, body); LDB.save(); return { ok: true }; } return { feed_url: "", veg_groups: d.settings.veg_groups, service_binding: false }; }
+  if (p === "/api/users") return { users: [{ name: who, role: "admin", haspin: 1 }] };
+  if (p === "/api/log") return { log: d.log };
+  const e = new Error("NOT_IN_TEST"); e.code = "NOT_IN_TEST"; throw e;
+}
+function resetTest() { if (!confirm("Clear all test data in this browser?")) return; try { localStorage.removeItem("okrec.local"); } catch {} location.reload(); }
+
+async function apiServer(method, path, body) {
+  const h = { "content-type": "application/json" };
+  if (S.auth) h["x-auth"] = S.auth.token;
+  const r = await fetch(path, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
+  let j = {}; try { j = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error(j.error || ("HTTP " + r.status)); e.code = j.error; e.status = r.status; throw e; }
+  return j;
+}
+function needLogin(e) { if (e && e.status === 401 && e.code === "LOGIN") { lsSet("okrec.auth", null); S.auth = null; start(); return true; } return false; }
+
+/* ================= file reading ================= */
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim() !== ""));
+}
+
+async function unzip(buf) {
+  const dv = new DataView(buf);
+  let e = buf.byteLength - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("This file is not a normal Excel file");
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  const ents = {}, td = new TextDecoder();
+  for (let i = 0; i < n; i++) {
+    const comp = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    ents[td.decode(new Uint8Array(buf, p + 46, nl))] = { comp, csize, lho };
+    p += 46 + nl + xl + cl;
+  }
+  return {
+    has: name => !!ents[name],
+    async text(name) {
+      const f = ents[name]; if (!f) return null;
+      const start = f.lho + 30 + dv.getUint16(f.lho + 26, true) + dv.getUint16(f.lho + 28, true);
+      const data = new Uint8Array(buf, start, f.csize);
+      if (f.comp === 0) return td.decode(data);
+      const s = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return await new Response(s).text();
+    }
+  };
+}
+const xmlDoc = t => new DOMParser().parseFromString(t, "application/xml");
+const colIdx = ref => { let n = 0; for (const ch of ref.replace(/\d+/g, "")) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; };
+
+async function readXlsx(buf) {
+  const z = await unzip(buf);
+  const wb = xmlDoc(await z.text("xl/workbook.xml"));
+  const rels = xmlDoc((await z.text("xl/_rels/workbook.xml.rels")) || "<r/>");
+  const relMap = {};
+  for (const r of rels.getElementsByTagName("Relationship")) relMap[r.getAttribute("Id")] = r.getAttribute("Target");
+  const ss = [];
+  const sst = await z.text("xl/sharedStrings.xml");
+  if (sst) for (const si of xmlDoc(sst).getElementsByTagName("si")) {
+    let s = ""; for (const t of si.getElementsByTagName("t")) s += t.textContent; ss.push(s);
+  }
+  const out = {};
+  for (const sh of wb.getElementsByTagName("sheet")) {
+    const name = sh.getAttribute("name");
+    const rid = sh.getAttribute("r:id") || sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+    let target = relMap[rid] || ""; target = target.replace(/^\/?xl\//, "").replace(/^\//, "");
+    const path = "xl/" + target;
+    if (!z.has(path)) continue;
+    const doc = xmlDoc(await z.text(path));
+    const rows = [];
+    for (const r of doc.getElementsByTagName("row")) {
+      const ri = Number(r.getAttribute("r")) - 1; const row = [];
+      let ci = 0;
+      for (const c of r.getElementsByTagName("c")) {
+        const ref = c.getAttribute("r"); if (ref) ci = colIdx(ref);
+        const t = c.getAttribute("t"); const v = c.getElementsByTagName("v")[0];
+        let val = "";
+        if (t === "s") val = v ? ss[Number(v.textContent)] : "";
+        else if (t === "inlineStr") { val = ""; for (const x of c.getElementsByTagName("t")) val += x.textContent; }
+        else if (t === "b") val = v ? (v.textContent === "1" ? "TRUE" : "FALSE") : "";
+        else val = v ? v.textContent : "";
+        row[ci] = val; ci++;
+      }
+      for (let i = 0; i < row.length; i++) if (row[i] === undefined) row[i] = "";
+      rows[ri] = row;
+    }
+    out[name] = rows.filter(Boolean).filter(r => r.some(x => String(x).trim() !== ""));
+  }
+  return out;
+}
+
+/* dates in files: Excel numbers, "2026-12-01 00:00:00", "01/12/2026" */
+function toISO(v) {
+  if (v === null || v === undefined || v === "") return "";
+  const s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  let m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);
+  if (m) { const y = m[3].length === 2 ? "20" + m[3] : m[3]; return y + "-" + m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0"); }
+  const n = Number(s);
+  if (isFinite(n) && n > 20000 && n < 80000) return new Date(Math.round((n - 25569) * 86400000)).toISOString().slice(0, 10);
+  return "";
+}
+
+function headerMap(row) { const m = {}; row.forEach((h, i) => { const k = String(h || "").trim().toLowerCase(); if (k && !(k in m)) m[k] = i; }); return m; }
+function findHeader(rows, need) {
+  for (let i = 0; i < Math.min(rows.length, 15); i++) {
+    const m = headerMap(rows[i]);
+    if (need.every(n => n in m)) return { i, m };
+  }
+  return null;
+}
+
+/* DP portal line-by-line export */
+function normDP(rows) {
+  const h = findHeader(rows, ["order", "customer", "product", "qty", "sale"]); if (!h) return null;
+  const m = h.m, g = (r, k) => (k in m ? r[m[k]] : "");
+  const out = [];
+  for (const r of rows.slice(h.i + 1)) {
+    const cust = String(g(r, "customer") || "").trim(); const prod = String(g(r, "product") || "").trim();
+    if (!cust && !prod) continue;
+    const cm = cust.match(/^\((\d+)\)\s*(.*)$/);
+    const pm = prod.match(/^(\S+)\s+-\s+(.*)$/) || prod.match(/^(\S+?)\s*-\s*(.*)$/);
+    const raw = pm ? pm[1] : prod; const desc = pm ? pm[2] : prod;
+    const code = (raw.match(/^\d+/) || [raw])[0];
+    out.push({ order: String(g(r, "order") || "").trim(), rep: String(g(r, "rep") || "").trim(), del: toISO(g(r, "delivery")),
+      cus: cm ? cm[1] : cust, cusName: cm ? cm[2] : cust, raw, code, desc: desc.trim(),
+      single: /-S$/i.test(raw) || /\bSINGLES?\b/i.test(desc),
+      qty: num(g(r, "qty")) || 0, cost: num(g(r, "cost")), sale: num(g(r, "sale")) || 0, note: String(g(r, "note") || "").trim() });
+  }
+  return out;
+}
+/* Swords "On Order" export */
+function normSwords(rows) {
+  const h = findHeader(rows, ["cusno", "code", "ordpackqty"]); if (!h) return null;
+  const m = h.m, g = (r, k) => (k in m ? r[m[k]] : "");
+  const out = [];
+  for (const r of rows.slice(h.i + 1)) {
+    const cus = String(g(r, "cusno") || "").trim(); if (!cus) continue;
+    out.push({ ord: String(g(r, "ordno") || "").trim(), cus, cusName: String(g(r, "cusname") || "").trim(), sp: String(g(r, "salesperson") || "").trim(),
+      code: String(g(r, "code") || "").trim(), desc: String(g(r, "description") || "").trim(), size: String(g(r, "size") || "").trim(),
+      pack: num(g(r, "pack")), qty: num(g(r, "ordpackqty")) || 0, split: num(g(r, "ordsplitqty")) || 0,
+      price: num(g(r, "unitprice")), value: num(g(r, "linevalue")) || 0, group: String(g(r, "group") || "").trim(),
+      del: toISO(g(r, "deldate")), route: String(g(r, "route") || "").trim() });
+  }
+  return out;
+}
+/* Stock check counts (Excel "Counts" sheet or live CSV link) */
+function normStock(rows) {
+  const h = findHeader(rows, ["code", "product"]); if (!h) return null;
+  const m = h.m;
+  if (!("total units" in m) && !("kg" in m) && !("cases" in m) && !("count" in m)) return null;
+  const g = (r, k) => (k in m ? r[m[k]] : "");
+  let noneCol = "none" in m ? m.none : -1;
+  if (noneCol < 0 && "total units" in m && String(rows[h.i][m["total units"] + 1] || "").trim() === "") noneCol = m["total units"] + 1;
+  const out = [];
+  for (const r of rows.slice(h.i + 1)) {
+    const code = String(g(r, "code") || "").trim(); if (!code) continue;
+    out.push({ date: toISO(g(r, "date")), loc: String(g(r, "location") || g(r, "bin") || "").trim(), code, product: String(g(r, "product") || "").trim(),
+      unit: String(g(r, "unit") || "").trim(), pack: num(g(r, "pack")) || 1, cases: num(g(r, "cases")), loose: num(g(r, "loose units")),
+      kg: num(g(r, "kg")), total: num(g(r, "total units")), none: noneCol >= 0 && /^(yes|y|true|1)$/i.test(String(r[noneCol] || "").trim()),
+      bbd: toISO(g(r, "best before")), by: String(g(r, "counted by") || "").trim() });
+  }
+  return out;
+}
+
+function detect(sheets) {
+  let names = Object.keys(sheets);
+  names.sort((a, b) => (/count/i.test(b) ? 1 : 0) - (/count/i.test(a) ? 1 : 0));
+  for (const n of names) {
+    const rows = sheets[n];
+    let x = normDP(rows); if (x && x.length) return { kind: "dp", rows: x };
+    x = normSwords(rows); if (x && x.length) return { kind: "swords", rows: x };
+    x = normStock(rows); if (x && x.length) return { kind: "stock", rows: x };
+  }
+  return null;
+}
+async function readAny(file) {
+  const buf = await file.arrayBuffer();
+  const b = new Uint8Array(buf, 0, 4);
+  if (b[0] === 0x50 && b[1] === 0x4b) return readXlsx(buf);
+  if (b[0] === 0xD0 && b[1] === 0xCF) throw new Error(file.name + " is an old .xls file. Open it in Excel and Save As .xlsx or .csv first.");
+  return { csv: parseCSV(new TextDecoder().decode(buf)) };
+}
+const KIND_NAME = { dp: "DP portal orders", swords: "Swords orders", stock: "Stock check count" };
+function fileDate(kind, rows) {
+  const ds = {};
+  for (const r of rows) { const d = kind === "stock" ? r.date : r.del; if (d) ds[d] = (ds[d] || 0) + 1; }
+  const keys = Object.keys(ds).sort();
+  if (kind === "stock") return keys[keys.length - 1] || "";
+  return keys.sort((a, b) => ds[b] - ds[a])[0] || "";
+}
+
+async function handleFiles(files) {
+  for (const file of files) {
+    try {
+      const sheets = await readAny(file);
+      const d = detect(sheets);
+      if (!d) { toast("Couldn't recognise " + file.name); alert(file.name + "\n\nThis doesn't look like a DP portal export, a Swords On Order export or a stock check count. Check it's the right file."); continue; }
+      if (d.kind === "stock") {
+        /* saved under the day it was counted, so every delivery day after it can use it */
+        await api("POST", "/api/file", { date: fileDate("stock", d.rows) || S.date, kind: d.kind, name: file.name, rows: d.rows });
+        toast(KIND_NAME[d.kind] + " saved (" + d.rows.length + " lines)"); continue;
+      }
+      /* a whole export can hold several delivery days: save each day on its own */
+      const byDay = {};
+      for (const r of d.rows) { const k = r.del || S.date; (byDay[k] = byDay[k] || []).push(r); }
+      const days = Object.keys(byDay).sort();
+      for (const day of days) await api("POST", "/api/file", { date: day, kind: d.kind, name: file.name, rows: byDay[day] });
+      toast(KIND_NAME[d.kind] + " saved: " + days.map(x => nice(x) + " (" + byDay[x].length + " lines)").join(", "));
+      if (!days.includes(S.date)) { const t = todayISO(); const nx = days.filter(x => x >= t); S.date = nx.length ? nx[0] : days[days.length - 1]; $("#date").value = S.date; }
+    } catch (e) { if (!needLogin(e)) alert("Couldn't read " + file.name + "\n\n" + (e.message || e)); }
+  }
+  await loadDay();
+}
+
+/* ================= reconciliation ================= */
+const REC = {
+  ok: "Matches", qty: "Quantity different", price: "Price different", missing_sw: "Not in Swords",
+  extra_sw: "In Swords, not on DP", nocus_sw: "Whole order not in Swords", nocus_dp: "Customer not on DP portal", zero: "Zero line"
+};
+const isProblem = s => s !== "ok" && s !== "zero";
+
+function reconcile(dp, sw) {
+  const dpCus = new Set(dp.map(r => r.cus));
+  const isDPSide = r => dpCus.has(r.cus) || /^DP\b/i.test(r.sp) || /^DP\s*-/i.test(r.cusName);
+  const swd = sw.filter(isDPSide);
+  const swCus = new Set(swd.map(r => r.cus));
+  const A = new Map(), B = new Map();
+  for (const r of dp) { const k = r.cus + "|" + r.code; const a = A.get(k) || { qty: 0, value: 0, lines: [], single: false }; a.qty += r.qty; a.value += r.sale; a.lines.push(r); a.single = a.single || r.single; A.set(k, a); }
+  for (const r of swd) { const k = r.cus + "|" + r.code; const b = B.get(k) || { qty: 0, value: 0, lines: [] }; b.qty += r.qty; b.value += r.value; b.lines.push(r); B.set(k, b); }
+  const cus = new Map();
+  const C = id => { if (!cus.has(id)) cus.set(id, { id, name: "", swName: "", reps: new Set(), sps: new Set(), orders: new Set(), swOrders: new Set(), notes: new Set(), lines: [], dpVal: 0, swVal: 0 }); return cus.get(id); };
+  for (const r of dp) { const c = C(r.cus); c.name = c.name || r.cusName; if (r.rep) c.reps.add(r.rep); c.orders.add(r.order); if (r.note) c.notes.add(r.note); c.dpVal += r.sale; }
+  for (const r of swd) { const c = C(r.cus); c.swName = c.swName || r.cusName; if (r.sp) c.sps.add(r.sp); c.swOrders.add(r.ord); c.swVal += r.value; }
+  const keys = new Set([...A.keys(), ...B.keys()]);
+  for (const k of keys) {
+    const [cid, code] = k.split("|"); const a = A.get(k), b = B.get(k); let st;
+    if (a && b) {
+      const vd = a.value - b.value;
+      if (Math.abs(vd) < 0.01) st = "ok";
+      else if (Math.abs(a.qty - b.qty) < 0.001 && !a.single) st = "price";
+      else st = "qty";
+    } else if (a) st = !swCus.has(cid) ? "nocus_sw" : (a.qty === 0 && Math.abs(a.value) < 0.01 ? "zero" : "missing_sw");
+    else st = !dpCus.has(cid) ? "nocus_dp" : (b.qty === 0 && Math.abs(b.value) < 0.01 ? "zero" : "extra_sw");
+    const desc = (a && a.lines[0].desc) || (b && b.lines[0].desc) || "";
+    const size = b ? b.lines[0].size : "";
+    let hint = "";
+    if (st === "ok" && a && b && Math.abs(a.qty - b.qty) > 0.001) hint = a.single ? "Singles – value matches" : (/cwt/i.test(size) ? "Weighed – value matches" : "Value matches");
+    if (st === "qty" && a && a.single) hint = "Singles line";
+    if (!/^\d+$/.test(cid)) hint = (hint ? hint + " · " : "") + "No customer number on DP";
+    if (a && !/^\d+$/.test(code)) hint = (hint ? hint + " · " : "") + "No product code on DP";
+    if (a && a.lines.length > 1) hint = (hint ? hint + " · " : "") + a.lines.length + " lines on DP";
+    C(cid).lines.push({ key: st + ":" + k, cus: cid, code, desc, size, raw: a ? [...new Set(a.lines.map(x => x.raw))].join(", ") : "",
+      dq: a ? a.qty : null, dv: a ? a.value : null, sq: b ? b.qty : null, sv: b ? b.value : null, sp: b && b.lines[0].price,
+      diff: (a ? a.value : 0) - (b ? b.value : 0), st, hint, notes: a ? [...new Set(a.lines.map(x => x.note).filter(Boolean))] : [] });
+  }
+  const list = [...cus.values()];
+  for (const c of list) {
+    c.lines.sort((x, y) => (isProblem(y.st) - isProblem(x.st)) || x.code.localeCompare(y.code));
+    c.problems = c.lines.filter(l => isProblem(l.st)).length;
+    c.kind = !swCus.has(c.id) ? "nocus_sw" : !dpCus.has(c.id) ? "nocus_dp" : "both";
+  }
+  list.sort((x, y) => (y.problems > 0) - (x.problems > 0) || (y.kind === "both") - (x.kind === "both") || (x.kind === "nocus_sw" ? 0 : 1) - (y.kind === "nocus_sw" ? 0 : 1) || y.problems - x.problems || (x.name || x.swName).localeCompare(y.name || y.swName));
+  const counts = {}; for (const c of list) for (const l of c.lines) counts[l.st] = (counts[l.st] || 0) + 1;
+  return { list, counts, dpLines: dp.length, swLines: swd.length, dpCus: dpCus.size,
+    dpVal: dp.reduce((s, r) => s + r.sale, 0), swVal: swd.reduce((s, r) => s + r.value, 0),
+    cusMissingSw: list.filter(c => c.kind === "nocus_sw").length, cusMissingDp: list.filter(c => c.kind === "nocus_dp").length };
+}
+
+/* ================= veg ordering ================= */
+function pickStock(rows, date) {
+  if (!rows || !rows.length) return null;
+  const dates = [...new Set(rows.map(r => r.date).filter(Boolean))].sort();
+  let use = "";
+  /* veg is ordered the day before delivery, so use the latest count taken BEFORE the delivery day;
+     if there isn't one, fall back to a same-day count, then to the latest one */
+  if (dates.length) { const before = dates.filter(d => d < date), same = dates.filter(d => d <= date); use = before.length ? before[before.length - 1] : same.length ? same[same.length - 1] : dates[dates.length - 1]; }
+  const sel = use ? rows.filter(r => r.date === use) : rows;
+  const by = {}; for (const r of sel) if (r.by) by[r.by] = 1;
+  return { date: use, rows: sel, by: Object.keys(by).join(", ") };
+}
+/* ---------- how long each veg keeps: short / medium / long (John can change it per item) ---------- */
+const LIFE = { 1: "short", 2: "medium", 3: "long" };
+const LIFE_EXTRA = { short: 0.1, medium: 0.5, long: 1 };   /* extra on top of a day's usual sales */
+const LIFE_TXT = { short: "keeps a short time", medium: "keeps a few days", long: "keeps well" };
+function guessLife(desc) {
+  const d = String(desc || "").toLowerCase();
+  if (/spring onion|garlic sprout|peeled garlic/.test(d)) return /sprout|peeled/.test(d) ? "short" : "medium";
+  if (/beansprout|bean sprout|mushroom|enoki|coriander|basil|mint|herb|lettuce|iceberg|pak choi|choi|choy|tenderstem|broccoli|tofu|spinach|chive|morning glory|watercress|bean curd/.test(d)) return "short";
+  if (/onion|carrot|potato|garlic|ginger|krachai|galangal|lotus|pumpkin|squash|lemon|lime|taro|yam|turnip/.test(d)) return "long";
+  return "medium";
+}
+const lifeOf = (code, desc, keep) => LIFE[keep[code]] || guessLife(desc);
+
+/* ---------- what usually sells: same weekday over the last 8 weeks ---------- */
+function usualSales(code, date) {
+  const H = S.hist || {}, seed = SALES_SEED || { data: {} };
+  const vals = [];
+  const base = new Date(date + "T12:00:00");
+  for (let k = 1; k <= 8; k++) {
+    const d = new Date(base); d.setDate(d.getDate() - 7 * k); const day = d.toISOString().slice(0, 10);
+    if (H[day]) vals.push(H[day][code] || 0);                                       /* Swords orders uploaded in the app */
+    else if (seed.from && day >= seed.from && day <= seed.to) vals.push((seed.data[code] || {})[day] || 0);  /* past sales history */
+  }
+  if (vals.length < 3) return null;
+  /* never sold in this period, or no history at all for this product */
+  if (!vals.some(v => v > 0)) { if (!(seed.data[code] || Object.values(H).some(h => h[code]))) return null; (S.occ = S.occ || {})[code] = "none"; return 0; }
+  /* only sold now and then (half the weeks or fewer): don't stock up for it, go by real orders */
+  if (vals.filter(v => v > 0).length <= vals.length / 2) { (S.occ = S.occ || {})[code] = vals.filter(v => v > 0).length + " of the last " + vals.length; return 0; }
+  vals.sort((a, b) => a - b);
+  const use = vals.length >= 6 ? vals.slice(1, -1) : vals;                          /* drop the highest and lowest week */
+  const avg = use.reduce((s, v) => s + v, 0) / use.length;
+  return Math.max(0, Math.round(avg * 10) / 10);
+}
+
+function vegPlan(stock, sw, keep, orders, groupsStr, earlierDays) {
+  S.occ = {};
+  const groups = new Set(String(groupsStr || "").split(/[,\s]+/).filter(Boolean));
+  const P = new Map();
+  const get = (code) => { if (!P.has(code)) P.set(code, { code, desc: "", unit: "", loc: "", weighed: false, counted: false, stock: null, ordered: 0, before: 0, incoming: 0, cust: new Set(), onList: false, size: "" }); return P.get(code); };
+  if (stock) for (const r of stock.rows) {
+    const p = get(r.code); p.onList = true; p.counted = true; p.desc = r.product; p.unit = r.unit; p.loc = r.loc;
+    const w = /cwt/i.test(r.unit) || (r.kg !== null && r.cases === null && r.loose === null);
+    p.weighed = w;
+    if (r.none) p.stock = 0;
+    else if (w) p.stock = r.kg === null ? null : (p.stock || 0) + r.kg;
+    else if (r.cases !== null || r.loose !== null) p.stock = (p.stock || 0) + (r.cases || 0) + (r.loose || 0) / (r.pack || 1);
+    else if (r.total !== null) p.stock = (p.stock || 0) + r.total / (r.pack || 1);
+    if (p.stock === null && !r.none) p.counted = false;
+  }
+  const inScope = r => (P.has(r.code) && P.get(r.code).onList) || groups.has(r.group);
+  for (const r of sw) {
+    if (!inScope(r)) continue;
+    const p = get(r.code); p.ordered += r.qty + (r.split || 0) / (r.pack || 1); p.cust.add(r.cus);
+    if (!p.desc) p.desc = r.desc; if (!p.size) p.size = r.size;
+    if (!p.onList && /cwt/i.test(r.size)) p.weighed = true;
+  }
+  /* delivery days between the stock count and this day use stock first: the bigger of their orders or usual sales */
+  for (const ed of earlierDays || []) {
+    const byCode = {};
+    for (const r of ed.rows) if (inScope(r)) byCode[r.code] = (byCode[r.code] || 0) + r.qty + (r.split || 0) / (r.pack || 1);
+    for (const p of P.values()) byCode[p.code] = byCode[p.code] || 0;
+    if (ed.rows.length) for (const code in byCode) { const u = usualSales(code, ed.day); get(code).before += Math.max(byCode[code], u || 0); }
+    for (const code in ed.incoming || {}) if (P.has(code)) P.get(code).incoming += ed.incoming[code];
+  }
+  const out = [];
+  for (const p of P.values()) {
+    const usual = usualSales(p.code, S.date);
+    const life = lifeOf(p.code, p.desc, keep);
+    const need = Math.max(p.ordered, usual || 0);
+    const extra = usual ? Math.round(usual * LIFE_EXTRA[life] * 10) / 10 : 0;
+    let st, left = null, suggest = null, avail = null;
+    if (!p.onList || !p.counted || p.stock === null) st = "nocount";
+    else if (p.weighed) { avail = p.stock; st = p.ordered > 0 || usual ? "weighed" : "none"; }
+    else {
+      avail = p.stock + p.incoming - p.before;
+      left = avail - p.ordered;
+      suggest = Math.max(0, Math.ceil(need + extra - avail - 1e-9));
+      st = left < 0 ? "short" : suggest > 0 ? "topup" : p.ordered > 0 ? "ok" : "none";
+    }
+    if (st === "nocount" && p.ordered === 0) continue;
+    if (st === "none" && !usual && !p.ordered) continue;
+    out.push({ ...p, avail, usual, life, extra, need, cust: p.cust.size, left, suggest, st, order: orders[p.code] ? orders[p.code].qty : null });
+  }
+  const rank = { short: 0, topup: 1, weighed: 2, nocount: 3, ok: 4, none: 5 };
+  out.sort((a, b) => rank[a.st] - rank[b.st] || (a.loc || "zz").localeCompare(b.loc || "zz", undefined, { numeric: true }) || a.desc.localeCompare(b.desc));
+  const counts = {}; for (const r of out) counts[r.st] = (counts[r.st] || 0) + 1;
+  return { rows: out, counts };
+}
+const VEG = { short: "Not enough for orders", topup: "Order for usual sales", weighed: "Weighed – check", nocount: "Not counted", ok: "OK", none: "No orders" };
+function haveNote(r) {
+  if (!r.before && !r.incoming) return "";
+  return '<div class="small muted">' + fmt(r.stock) + " counted" + (r.incoming ? " + " + fmt(r.incoming) + " arriving" : "") + (r.before ? " − " + fmt(r.before) + " going out first" : "") + "</div>";
+}
+function usualCell(r) {
+  if (r.usual === null) return '–<div class="small muted">no sales history yet</div>';
+  const o = S.occ && S.occ[r.code];
+  if (o === "none") return '0<div class="small muted">not sold on a ' + esc(wdName(S.date)) + " in the last 8 weeks – going by real orders</div>";
+  if (o) return '0<div class="small muted">sold only ' + o + " " + esc(wdName(S.date)) + "s – going by real orders</div>";
+  return fmt(r.usual);
+}
+const wdName = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long" });
+
+/* ================= Excel download ================= */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(); const parts = [], cen = []; let off = 0;
+  for (const [name, text] of files) {
+    const nb = enc.encode(name), db = enc.encode(text), crc = crc32(db);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint32(14, crc, true); h.setUint32(18, db.length, true); h.setUint32(22, db.length, true); h.setUint16(26, nb.length, true);
+    parts.push(new Uint8Array(h.buffer), nb, db);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint32(16, crc, true); c.setUint32(20, db.length, true); c.setUint32(24, db.length, true); c.setUint16(28, nb.length, true); c.setUint32(42, off, true);
+    cen.push(new Uint8Array(c.buffer), nb);
+    off += 30 + nb.length + db.length;
+  }
+  const clen = cen.reduce((s, x) => s + x.length, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, clen, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+const xesc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
+function colName(i) { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+function xlsx(sheets) {
+  const files = [];
+  files.push(["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("") + "</Types>"]);
+  files.push(["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>']);
+  files.push(["xl/workbook.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + sheets.map((s, i) => '<sheet name="' + xesc(s.name.slice(0, 31)) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join("") + "</sheets></workbook>"]);
+  files.push(["xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((s, i) => '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join("") + '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>']);
+  files.push(["xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;£&quot;#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0D2B45"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']);
+  sheets.forEach((s, si) => {
+    const money = new Set(s.money || []);
+    let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+    if (s.widths) x += "<cols>" + s.widths.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join("") + "</cols>";
+    x += "<sheetData>";
+    s.rows.forEach((row, ri) => {
+      x += '<row r="' + (ri + 1) + '">';
+      row.forEach((v, ci) => {
+        if (v === null || v === undefined || v === "") return;
+        const ref = colName(ci) + (ri + 1);
+        if (ri === 0) x += '<c r="' + ref + '" t="inlineStr" s="1"><is><t>' + xesc(v) + "</t></is></c>";
+        else if (typeof v === "number" && isFinite(v)) x += '<c r="' + ref + '"' + (money.has(ci) ? ' s="2"' : "") + "><v>" + v + "</v></c>";
+        else x += '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xesc(v) + "</t></is></c>";
+      });
+      x += "</row>";
+    });
+    x += "</sheetData>" + (s.rows.length > 1 ? '<autoFilter ref="A1:' + colName(s.rows[0].length - 1) + s.rows.length + '"/>' : "") + "</worksheet>";
+    files.push(["xl/worksheets/sheet" + (si + 1) + ".xml", x]);
+  });
+  return zipStore(files);
+}
+function download(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+
+function exportRec() {
+  const R = S.R; if (!R) return;
+  const ch = S.day.checks;
+  const head = ["Status", "Done", "Done by", "Note", "Cust no", "Customer", "DP rep", "Code", "Product", "DP code(s)", "DP qty", "DP value", "Swords qty", "Swords value", "Difference", "Hint", "DP order notes"];
+  const prob = [head], all = [head];
+  for (const c of R.list) for (const l of c.lines) {
+    const d = ch[l.key];
+    const row = [REC[l.st], d ? "Yes" : "", d ? d.by : "", d ? d.note : "", Number(c.id) || c.id, c.name || c.swName, [...c.reps].join(", ") || [...c.sps].join(", "), Number(l.code) || l.code, l.desc, l.raw,
+      l.dq, l.dv === null ? null : Math.round(l.dv * 100) / 100, l.sq, l.sv === null ? null : Math.round(l.sv * 100) / 100, Math.round(l.diff * 100) / 100, l.hint, l.notes.join(" | ")];
+    all.push(row); if (isProblem(l.st)) prob.push(row);
+  }
+  const sum = [["What", "Number"], ["Delivery day", S.date], ["DP portal lines", R.dpLines], ["Swords lines for DP customers", R.swLines],
+    ["DP value", Math.round(R.dpVal * 100) / 100], ["Swords value (DP customers)", Math.round(R.swVal * 100) / 100]];
+  for (const k of Object.keys(REC)) sum.push([REC[k], R.counts[k] || 0]);
+  const w = [22, 7, 12, 22, 9, 30, 14, 9, 38, 14, 8, 11, 10, 12, 11, 24, 40];
+  download(xlsx([{ name: "Needs a look", rows: prob, widths: w, money: [11, 13, 14] }, { name: "All lines", rows: all, widths: w, money: [11, 13, 14] }, { name: "Summary", rows: sum, widths: [32, 14] }]), "Reconciliation " + S.date + ".xlsx");
+}
+async function saveShownOrders() {
+  const ins = $$("[data-ord]").filter(i => i.offsetParent !== null && i.value !== "");
+  for (const i of ins) { const q = Number(i.value); const cur = S.day.orders[i.dataset.ord]; if (cur && Number(cur.qty) === q) continue;
+    try { await api("POST", "/api/order", { date: S.date, code: i.dataset.ord, qty: q }); S.day.orders[i.dataset.ord] = { qty: q }; } catch (e) { needLogin(e); return; } }
+}
+async function exportVeg() {
+  if (!S.V) return;
+  await saveShownOrders(); compute();
+  const V = S.V;
+  const rows = [["Status", "Location", "Code", "Product", "Unit", "Counted", "Arriving before", "Going out before", "Have", "Orders in for " + S.date, "Customers", "Usually sells (" + wdName(S.date) + ")", "Keeps", "Extra", "Suggested order", "John's order"]];
+  for (const r of V.rows) rows.push([VEG[r.st], r.loc, Number(r.code) || r.code, r.desc, r.weighed ? "kg (weighed)" : (r.unit || r.size), r.stock === null ? null : Math.round(r.stock * 100) / 100, r.incoming || null, r.before || null, r.avail === null || r.avail === undefined ? null : Math.round(r.avail * 100) / 100, r.ordered, r.cust,
+    r.usual, r.life, r.extra || null, r.suggest, r.order]);
+  download(xlsx([{ name: "Veg order", rows, widths: [20, 10, 9, 38, 12, 9, 12, 12, 8, 14, 10, 16, 9, 8, 14, 12] }]), "Veg order " + S.date + ".xlsx");
+}
+
+/* ================= loading ================= */
+async function loadDates() { try { const r = await api("GET", "/api/dates"); S.dates = r.files; } catch (e) { needLogin(e); } }
+async function loadDay() {
+  try {
+    S.day = await api("GET", "/api/day?date=" + S.date);
+    S.stock = null; S.stockSrc = null; S.stockErr = null;
+    if (S.day.files.stock) { S.stock = pickStock(S.day.files.stock.rows, S.date); S.stockSrc = "upload"; }
+    else if (S.day.feed) {
+      const r = await api("GET", "/api/stock");
+      if (r.source === "feed") { const rows = normStock(parseCSV(r.text)); if (rows && rows.length) { S.stock = pickStock(rows, S.date); S.stockSrc = "feed"; } else S.stockErr = "The stock check link worked but didn't contain counts with Code and Product columns."; }
+      else if (r.source === "error") S.stockErr = r.error;
+    }
+    await loadDates();
+    S.earlier = []; S.earlierDays = []; S.missingDays = [];
+    if (S.stock && S.stock.date && S.stock.date < S.date) {
+      const have = new Set(S.dates.filter(x => x.kind === "swords").map(x => x.date));
+      const d = new Date(S.stock.date + "T12:00:00"); d.setDate(d.getDate() + 1);
+      while (d.toISOString().slice(0, 10) < S.date) {
+        const day = d.toISOString().slice(0, 10);
+        /* each day in between: veg arriving (John's saved order for that day) and veg going out (that day's orders) */
+        const r = await api("GET", "/api/day?date=" + day);
+        const incoming = {}; for (const c in (r.orders || {})) incoming[c] = Number(r.orders[c].qty) || 0;
+        if (r.files.swords) { S.earlier.push({ day, rows: r.files.swords.rows, incoming }); S.earlierDays.push(day); }
+        else { if (Object.keys(incoming).length) S.earlier.push({ day, rows: [], incoming }); if (d.getDay() !== 0 && d.getDay() !== 6) S.missingDays.push(day); }
+        d.setDate(d.getDate() + 1);
+      }
+    }
+    try { const h = await api("GET", "/api/history?to=" + S.date); S.hist = {}; for (const r of h.rows) (S.hist[r.date] = S.hist[r.date] || {})[r.code] = r.qty; for (const d of h.days || []) S.hist[d] = S.hist[d] || {}; } catch (e) { S.hist = {}; }
+    compute(); render();
+  } catch (e) { if (!needLogin(e)) toast("Couldn't load (" + (e.code || e.message) + ")"); }
+}
+function compute() {
+  const f = S.day.files;
+  S.R = f.dp && f.swords ? reconcile(f.dp.rows, f.swords.rows) : null;
+  S.V = S.stock || f.swords ? vegPlan(S.stock, f.swords ? f.swords.rows : [], S.day.keep, S.day.orders, S.day.groups, S.earlier) : null;
+}
+
+/* ================= rendering ================= */
+function render() {
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === S.view));
+  $("#sToday").classList.toggle("hidden", S.view !== "today");
+  $("#sRec").classList.toggle("hidden", S.view !== "rec");
+  $("#sVeg").classList.toggle("hidden", S.view !== "veg");
+  $("#sSet").classList.toggle("hidden", S.view !== "set");
+  const open = S.R ? S.R.list.reduce((s, c) => s + c.lines.filter(l => isProblem(l.st) && !S.day.checks[l.key]).length, 0) : 0;
+  $("#bRec").textContent = open; $("#bRec").classList.toggle("hidden", !open);
+  const vn = S.V ? (S.V.counts.short || 0) + (S.V.counts.topup || 0) : 0;
+  $("#bVeg").textContent = vn; $("#bVeg").classList.toggle("hidden", !vn);
+  if (S.view === "today") renderToday();
+  if (S.view === "rec") renderRec();
+  if (S.view === "veg") renderVeg();
+  if (S.view === "set") renderSet();
+}
+
+function fileCard(kind, title, help) {
+  const f = S.day.files[kind];
+  if (kind === "stock" && !f) {
+    if (S.stockSrc === "feed") return '<div class="filecard"><div class="t"><span class="dot ok"></span>' + title + '</div><div class="small" style="margin-top:4px">Automatic from the stock check app<br>Count of <b>' + esc(nice(S.stock.date) || "latest") + "</b>, " + S.stock.rows.length + " lines" + (S.stock.by ? ", by " + esc(S.stock.by) : "") + "</div>" + (S.stock.date && S.stock.date < S.date && (new Date(S.date) - new Date(S.stock.date)) / 86400000 > 2 ? '<div class="small" style="color:var(--amber);margin-top:4px">This count is more than 2 days old</div>' : "") + "</div>";
+    return '<div class="filecard"><div class="t"><span class="dot ' + (S.stockErr ? "bad" : "") + '"></span>' + title + '</div><div class="small muted" style="margin-top:4px">' +
+      (S.stockErr ? '<span style="color:var(--red)">Couldn\'t reach the stock check app: ' + esc(S.stockErr) + "</span><br>" : S.day.feed ? "" : "Not linked to the stock check app yet (Settings). ") + help + "</div></div>";
+  }
+  if (!f) return '<div class="filecard"><div class="t"><span class="dot"></span>' + title + '</div><div class="small muted" style="margin-top:4px">' + help + "</div></div>";
+  return '<div class="filecard"><div class="t"><span class="dot ok"></span>' + title + '</div><div class="small" style="margin-top:4px">' + esc(f.name) + "<br>" + f.n + " lines · " + esc(f.by) + ", " + esc(niceTime(f.at)) +
+    '</div><div style="margin-top:6px"><button class="btn sm danger" data-rm="' + kind + '">Remove</button></div></div>';
+}
+/* ---------- simple "Today" screen: 3 steps, plain sentences ---------- */
+function fixList(R) {
+  const items = [];
+  for (const c of R.list) {
+    const nm = esc(c.name || c.swName) + ' <span class="muted">(' + esc(c.id) + ")</span>";
+    const notes = [...c.notes];
+    if (c.kind === "nocus_sw") {
+      items.push({ rank: 2, keys: c.lines.filter(l => isProblem(l.st)).map(l => l.key), who: nm, notes, lines: c.lines,
+        what: "The whole DP order is <b>not in Swords</b>: " + c.lines.length + (c.lines.length === 1 ? " line, " : " lines, ") + money(c.dpVal) + ".", todo: "Key the order into Swords" });
+      continue;
+    }
+    if (c.kind === "nocus_dp") {
+      items.push({ rank: 3, keys: c.lines.filter(l => isProblem(l.st)).map(l => l.key), who: nm, notes, lines: c.lines,
+        what: "In Swords under <b>" + esc([...c.sps].join(", ")) + "</b> (" + c.lines.length + " lines, " + money(c.swVal) + ") but there's <b>no DP portal order</b>.", todo: "Check with the rep" });
+      continue;
+    }
+    for (const l of c.lines) {
+      if (!isProblem(l.st)) continue;
+      const p = "<b>" + esc(l.desc) + "</b> (" + esc(l.code) + ")";
+      let what, todo;
+      if (l.st === "qty" && /Singles/.test(l.hint)) { what = p + ": DP has <b>" + fmt(l.dq) + " singles</b> (" + money(l.dv) + "), Swords comes to <b>" + money(l.sv) + "</b>."; todo = "Check the singles in Swords"; }
+      else if (l.st === "qty") { what = p + ": DP says <b>" + fmt(l.dq) + "</b> (" + money(l.dv) + "), Swords has <b>" + fmt(l.sq) + "</b> (" + money(l.sv) + ")."; todo = "Check the quantity in Swords"; }
+      else if (l.st === "price") { what = p + ": same quantity (" + fmt(l.dq) + ") but DP is <b>" + money(l.dv) + "</b> and Swords is <b>" + money(l.sv) + "</b>."; todo = "Check the price"; }
+      else if (l.st === "missing_sw") { what = p + ": on DP (" + fmt(l.dq) + ", " + money(l.dv) + ") but <b>missing in Swords</b>."; todo = "Add it in Swords"; }
+      else { what = p + ": in Swords (" + fmt(l.sq) + ", " + money(l.sv) + ") but <b>not on the DP order</b>."; todo = "Check it should be there"; }
+      items.push({ rank: 1, keys: [l.key], who: nm, notes: l.notes.length ? l.notes : notes, what, todo, hint: l.hint });
+    }
+  }
+  items.sort((a, b) => a.rank - b.rank);
+  return items;
+}
+
+function renderToday() {
+  const f = S.day.files, R = S.R, V = S.V, ch = S.day.checks;
+  const stockOk = !!f.stock || S.stockSrc === "feed";
+  const tick = (ok, label, sub) => '<div class="tk ' + (ok ? "ok" : "") + '"><span class="ic">' + (ok ? "✓" : "○") + "</span><div><b>" + label + '</b><div class="small muted">' + sub + "</div></div></div>";
+  let h = "";
+
+  /* STEP 1 */
+  const filesIn = f.dp && f.swords;
+  h += '<div class="step ' + (filesIn ? "done" : "now") + '"><div class="num">' + (filesIn ? "✓" : "1") + '</div><div class="body"><h2>Drop in today\'s files</h2>' +
+    '<div class="tks">' +
+    tick(!!f.dp, "DP portal", f.dp ? f.dp.n + " lines" : "line-by-line CSV") +
+    tick(!!f.swords, "Swords", f.swords ? f.swords.n + " lines" : "On Order export") +
+    tick(stockOk, "Stock count", S.stockSrc === "feed" ? "automatic · " + esc(nice(S.stock.date)) : f.stock ? "uploaded · " + esc(nice(S.stock && S.stock.date)) : (S.stockErr ? "couldn't reach the stock check app" : "comes from the stock check app")) +
+    "</div>" +
+    '<div class="drop' + (filesIn ? " slim" : "") + '" id="drop">' + (filesIn ? "Drop a new file here to replace one" : "<b>Drop the two files here</b> or click to choose them") + "</div></div></div>";
+
+  /* STEP 2 */
+  if (R) {
+    const items = fixList(R);
+    const left = items.filter(it => !it.keys.every(k => ch[k]));
+    const doneN = items.length - left.length;
+    h += '<div class="step ' + (left.length ? "now" : "done") + '"><div class="num">' + (left.length ? "2" : "✓") + '</div><div class="body">' +
+      "<h2>" + (left.length ? (left.length === 1 ? "Fix this 1 thing" : "Fix these " + left.length + " things") : "Reconciliation done") + "</h2>" +
+      '<div class="small muted" style="margin-bottom:10px">' + (R.counts.ok || 0) + " lines already match, so you don't need to look at them." + (doneN ? " " + doneN + " of " + items.length + " fixed." : "") + "</div>" +
+      (items.length ? '<div class="bar" style="margin-bottom:12px"><i style="width:' + Math.round(doneN / items.length * 100) + '%"></i></div>' : "");
+    if (!left.length) h += '<div class="okbox">Everything on DP matches Swords. 🎉</div>';
+    items.forEach((it, i) => {
+      const done = it.keys.every(k => ch[k]);
+      if (done && !S.showDone) return;
+      const d = done ? ch[it.keys[0]] : null;
+      h += '<div class="item' + (done ? " isdone" : "") + '"><div class="txt"><div class="who">' + it.who + "</div><div>" + it.what + "</div>" +
+        (it.hint ? '<div class="small muted">' + esc(it.hint) + "</div>" : "") +
+        (it.notes && it.notes.length ? '<div class="nt">📝 ' + it.notes.map(esc).join(" · ") + "</div>" : "") +
+        '<div class="todo">→ ' + it.todo + "</div>" +
+        (it.lines ? '<details><summary class="small">' + (it.lines.length === 1 ? "See the line" : "See the " + it.lines.length + " lines") + "</summary><table class=\"mini\">" + it.lines.map(l => "<tr><td>" + esc(l.code) + "</td><td>" + esc(l.desc) + '</td><td class="n">' + fmt(l.dq !== null ? l.dq : l.sq) + '</td><td class="n">' + money(l.dv !== null ? l.dv : l.sv) + "</td></tr>").join("") + "</table></details>" : "") +
+        "</div>" +
+        (done ? '<div class="act"><span class="tag done">✓ ' + esc(d.by) + "</span>" + (d.note ? '<div class="small muted">' + esc(d.note) + "</div>" : "") + '<button class="link" data-undo-i="' + i + '">undo</button></div>'
+          : '<div class="act"><button class="btn" data-done-i="' + i + '">Done</button></div>') + "</div>";
+    });
+    if (doneN) h += '<button class="link" id="showDone">' + (S.showDone ? "Hide" : "Show") + " the " + doneN + " fixed</button>";
+    h += "</div></div>";
+    S.items = items;
+  } else {
+    h += '<div class="step wait"><div class="num">2</div><div class="body"><h2>Fix the differences</h2><div class="muted">Appears once both files are in.</div></div></div>';
+  }
+
+  /* STEP 3 */
+  if (V && S.stock) {
+    const need = V.rows.filter(r => r.st === "short" || r.st === "topup");
+    const weighed = V.rows.filter(r => r.st === "weighed");
+    const enough = V.rows.filter(r => r.st === "ok").length;
+    h += '<div class="step ' + (need.length ? "now" : "done") + '"><div class="num">' + (need.length ? "3" : "✓") + '</div><div class="body">' +
+      "<h2>" + (need.length ? (need.length === 1 ? "Order this 1 veg item" : "Order these " + need.length + " veg") : "Veg: nothing to order") + "</h2>" +
+      '<div class="small muted" style="margin-bottom:10px">Stock counted ' + esc(nice(S.stock.date)) + (S.earlier && S.earlier.length ? ", plus veg you ordered to arrive and minus orders going out on " + S.earlier.map(e => nice(e.day)).map(esc).join(" and ") : "") + (S.stock.date >= S.date ? ' <b style="color:var(--amber)">(same day as the delivery – no earlier count found)</b>' : "") + ". " + enough + " other items have enough for " + esc(nice(S.date)) + ".<br>Order = the bigger of the orders already in Swords or what usually sells on a " + esc(wdName(S.date)) + ", plus a little extra if it keeps well, minus what you have.</div>" +
+      (S.missingDays && S.missingDays.length ? '<div class="warnbox">No Swords orders loaded for ' + S.missingDays.map(nice).map(esc).join(", ") + ". If there are deliveries that day, drop in that Swords file too, otherwise the stock shown here is too high.</div>" : "");
+    if (need.length) {
+      h += '<table class="veg"><thead><tr><th>Product</th><th class="n">Have</th><th class="n">Orders in</th><th class="n">Usually sells</th><th class="n">Order</th></tr></thead><tbody>' +
+        need.map(r => "<tr><td><b>" + esc(r.desc) + '</b> <span class="small muted">' + esc(r.unit || r.size) + "</span>" + '<div class="small muted">keeps: <select class="life" data-life="' + esc(r.code) + '">' + ["short", "medium", "long"].map(l => "<option" + (l === r.life ? " selected" : "") + ">" + l + "</option>").join("") + "</select>" + (r.st === "short" ? ' · <b style="color:var(--red)">not enough for the orders already in</b>' : "") + "</div>" + '</td><td class="n">' + fmt(Math.max(0, r.avail)) + haveNote(r) + '</td><td class="n">' + fmt(r.ordered) + '</td><td class="n">' + usualCell(r) + '</td><td class="n"><input type="number" min="0" data-ord="' + esc(r.code) + '" value="' + (r.order !== null && r.order !== undefined ? r.order : r.suggest) + '"></td></tr>').join("") +
+        "</tbody></table>";
+    }
+    if (weighed.length) h += '<details style="margin-top:10px"><summary class="small">' + weighed.length + " weighed items to check by eye (" + esc(weighed.slice(0, 3).map(r => r.desc.replace(/^CWT \| /, "").split(/[|\-*]/)[0].trim()).join(", ")) + "…)</summary><table class=\"mini\">" +
+      weighed.map(r => "<tr><td>" + esc(r.desc) + '</td><td class="n">have ' + fmt(r.stock) + ' kg</td><td class="n">orders in ' + fmt(r.ordered) + '</td><td class="n">usually sells ' + (r.usual === null ? "–" : fmt(r.usual)) + "</td></tr>").join("") + "</table></details>";
+    h += '<div style="margin-top:12px"><button class="btn sec" id="vegXl2">Download order sheet</button></div></div></div>';
+  } else {
+    h += '<div class="step wait"><div class="num">3</div><div class="body"><h2>Order veg</h2><div class="muted">' + (S.stockErr ? "Couldn't reach the stock check app. Drop the stock check Excel in step 1 instead." : "Appears once the Swords file and the stock count are in.") + "</div></div></div>";
+  }
+  $("#sToday").innerHTML = h;
+
+  const drop = $("#drop");
+  drop.onclick = () => $("#fileIn").click();
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); handleFiles([...e.dataTransfer.files]); };
+  $$("#sToday [data-done-i]").forEach(b => b.onclick = async () => {
+    await setCheck(S.items[b.dataset.doneI].keys, true, "");
+  });
+  $$("#sToday [data-undo-i]").forEach(b => b.onclick = () => setCheck(S.items[b.dataset.undoI].keys, false));
+  const sd = $("#showDone"); if (sd) sd.onclick = () => { S.showDone = !S.showDone; renderToday(); };
+  const vx = $("#vegXl2"); if (vx) vx.onclick = exportVeg;
+  $$("#sToday [data-life]").forEach(i => i.onchange = async () => {
+    const v = { short: 1, medium: 2, long: 3 }[i.value];
+    try { await api("POST", "/api/keep", { code: i.dataset.life, qty: v }); S.day.keep[i.dataset.life] = v; compute(); render(); toast("Saved – order updated"); } catch (e) { if (!needLogin(e)) toast("Couldn't save"); }
+  });
+  $$("#sToday [data-ord]").forEach(i => i.onchange = async () => {
+    try { await api("POST", "/api/order", { date: S.date, code: i.dataset.ord, qty: i.value }); if (i.value === "") delete S.day.orders[i.dataset.ord]; else S.day.orders[i.dataset.ord] = { qty: Number(i.value) }; compute(); toast("Saved"); } catch (e) { if (!needLogin(e)) toast("Couldn't save"); }
+  });
+}
+
+function tile(n, l, cls, go) { return '<div class="tile ' + (cls || "") + (go ? " click" : "") + '"' + (go ? ' data-go="' + go + '"' : "") + '><div class="n">' + n + '</div><div class="l">' + l + "</div></div>"; }
+function groupDates() { const m = {}; for (const f of S.dates) { (m[f.date] = m[f.date] || { date: f.date, kinds: {} }).kinds[f.kind] = 1; } return Object.values(m).sort((a, b) => b.date.localeCompare(a.date)); }
+
+function renderRec() {
+  const R = S.R;
+  if (!R) { $("#sRec").innerHTML = '<div class="card empty">Upload the DP portal file and the Swords file on the <b>Today</b> tab first.</div>'; return; }
+  const ch = S.day.checks;
+  const prob = R.list.reduce((s, c) => s + c.problems, 0);
+  const chips = [["problems", "Needs a look (" + prob + ")"], ["open", "Not done yet"], ["all", "Everything"]]
+    .concat(Object.keys(REC).filter(k => R.counts[k] && k !== "ok").map(k => [k, REC[k] + " (" + R.counts[k] + ")"]));
+  let h = '<div class="card noprint"><div class="row"><h2 style="margin:0;flex:1">Reconciliation · ' + esc(nice(S.date)) + "</h2>" +
+    '<input type="search" id="recQ" placeholder="Search customer, code or product" value="' + esc(S.recQ) + '" style="width:260px">' +
+    '<button class="btn sec" id="recXl">Download Excel</button><button class="btn sec" onclick="print()">Print</button></div>' +
+    '<div class="chips">' + chips.map(c => '<span class="chip' + (S.recFilter === c[0] ? " on" : "") + '" data-f="' + c[0] + '">' + esc(c[1]) + "</span>").join("") + "</div>" +
+    '<div class="small muted">Lines are matched by customer number and product code. A line counts as matching when the money is the same, so singles and weighed items don\'t show as false errors. In <b>Diff £</b>, <span class="diff neg">+</span> means more on DP than in Swords. ' +
+    "<b>" + (R.counts.ok || 0) + "</b> lines match and are hidden unless you pick Everything.</div></div>";
+  const q = S.recQ.trim().toLowerCase(); let shown = 0;
+  for (const c of R.list) {
+    let lines = c.lines.filter(l => S.recFilter === "all" ? true : S.recFilter === "problems" ? isProblem(l.st) : S.recFilter === "open" ? isProblem(l.st) && !ch[l.key] : l.st === S.recFilter);
+    if (q) { const cm = (c.id + " " + c.name + " " + c.swName).toLowerCase().includes(q); lines = lines.filter(l => cm || (l.code + " " + l.desc + " " + l.raw).toLowerCase().includes(q)); }
+    if (!lines.length) continue; shown++;
+    const nm = c.name || c.swName;
+    h += '<div class="cus"><div class="hd"><span class="nm">' + esc(c.id) + " · " + esc(nm) + "</span>" +
+      (c.swName && c.name && c.swName.toLowerCase() !== c.name.toLowerCase() ? '<span class="small muted">Swords: ' + esc(c.swName) + "</span>" : "") +
+      '<span class="small muted">' + (c.reps.size ? "DP rep: " + esc([...c.reps].join(", ")) : "") + (c.sps.size ? " · Swords rep: " + esc([...c.sps].join(", ")) : "") + "</span>" +
+      '<span class="small muted">' + (c.orders.size ? "DP " + esc([...c.orders].join(", ")) : "") + (c.swOrders.size ? " · Swords " + esc([...c.swOrders].join(", ")) : "") + "</span>" +
+      '<span class="sp" style="flex:1"></span><span class="small">DP ' + money(c.dpVal) + " · Swords " + money(c.swVal) + "</span></div>";
+    const allDone = c.lines.filter(l => isProblem(l.st)).every(l => ch[l.key]);
+    const wholeBtn = '<span class="noprint" style="float:right">' + (allDone ? '<button class="btn sm sec" data-cusundo="' + esc(c.id) + '">Undo</button>' : '<button class="btn sm" data-cusdone="' + esc(c.id) + '">Done – whole order</button>') + "</span>";
+    if (c.kind === "nocus_sw") h += '<div class="banner red">' + wholeBtn + "This whole DP order (" + c.lines.length + " lines, " + money(c.dpVal) + ") is not in the Swords file. Has it been keyed in?</div>";
+    if (c.kind === "nocus_dp") h += '<div class="banner blue">' + wholeBtn + "This customer is in Swords under a DP rep but has no order on the DP portal file.</div>";
+    if (c.notes.size) h += '<div class="note">📝 ' + [...c.notes].map(esc).join("<br>📝 ") + "</div>";
+    if (c.kind !== "both" && !S.openCus.has(c.id) && !q && S.recFilter !== c.kind) { h += '<div class="small" style="padding:8px 14px"><button class="btn sm sec noprint" data-open="' + esc(c.id) + '">Show the ' + lines.length + " lines</button></div></div>"; continue; }
+    h += '<table><thead><tr><th>Status</th><th>Code</th><th>Product</th><th class="n">DP qty</th><th class="n">DP £</th><th class="n">Swords qty</th><th class="n">Swords £</th><th class="n">Diff £</th><th class="noprint"></th></tr></thead><tbody>';
+    for (const l of lines) {
+      const d = ch[l.key];
+      h += '<tr class="' + (d ? "isdone" : "") + '"><td><span class="tag ' + l.st + '">' + REC[l.st] + "</span>" + (l.hint ? '<div class="small muted">' + esc(l.hint) + "</div>" : "") + "</td>" +
+        "<td>" + esc(l.code) + (l.raw && l.raw !== l.code ? '<div class="small muted">' + esc(l.raw) + "</div>" : "") + "</td><td>" + esc(l.desc) + (l.size ? ' <span class="small muted">' + esc(l.size) + "</span>" : "") + "</td>" +
+        '<td class="n">' + fmt(l.dq) + '</td><td class="n">' + money(l.dv) + '</td><td class="n">' + fmt(l.sq) + '</td><td class="n">' + money(l.sv) + "</td>" +
+        '<td class="n">' + (Math.abs(l.diff) >= 0.01 ? '<span class="diff ' + (l.diff > 0 ? "neg" : "pos") + '">' + (l.diff > 0 ? "+" : "−") + "£" + Math.abs(l.diff).toFixed(2) + "</span>" : "") + "</td>" +
+        '<td class="act noprint">' + (isProblem(l.st) ? (d ? '<span class="tag done" title="' + esc((d.note ? d.note + " – " : "") + d.by + ", " + niceTime(d.at)) + '">✓ ' + esc(d.by) + '</span> <button class="btn sm sec" data-undo="' + esc(l.key) + '">Undo</button>'
+          : '<button class="btn sm" data-done="' + esc(l.key) + '">Done</button>') : "") + "</td></tr>";
+    }
+    h += "</tbody></table></div>";
+  }
+  if (!shown) h += '<div class="card empty">' + (S.recFilter === "problems" || S.recFilter === "open" ? "Nothing left to look at. 🎉" : "Nothing matches.") + "</div>";
+  $("#sRec").innerHTML = h;
+  $$("#sRec [data-f]").forEach(c => c.onclick = () => { S.recFilter = c.dataset.f; renderRec(); });
+  $$("#sRec [data-open]").forEach(b => b.onclick = () => { S.openCus.add(b.dataset.open); renderRec(); });
+  const qi = $("#recQ"); qi.oninput = () => { S.recQ = qi.value; clearTimeout(S.qt); S.qt = setTimeout(() => { renderRec(); const n = $("#recQ"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+  $("#recXl").onclick = exportRec;
+  $$("#sRec [data-done]").forEach(b => b.onclick = async () => {
+    const note = prompt("Optional note (e.g. 'fixed in Swords', 'rep confirmed'):", "") ; if (note === null) return;
+    await setCheck(b.dataset.done, true, note);
+  });
+  $$("#sRec [data-undo]").forEach(b => b.onclick = () => setCheck(b.dataset.undo, false));
+  const cusKeys = id => { const c = R.list.find(x => x.id === id); return c ? c.lines.filter(l => isProblem(l.st)).map(l => l.key) : []; };
+  $$("#sRec [data-cusdone]").forEach(b => b.onclick = async () => { const note = prompt("Optional note (e.g. 'keyed in Swords'):", ""); if (note === null) return; await setCheck(cusKeys(b.dataset.cusdone), true, note); });
+  $$("#sRec [data-cusundo]").forEach(b => b.onclick = () => setCheck(cusKeys(b.dataset.cusundo), false));
+}
+async function setCheck(key, done, note) {
+  const keys = Array.isArray(key) ? key : [key];
+  if (!keys.length) return;
+  try {
+    await api("POST", "/api/check", { date: S.date, keys, done, note: note || "" });
+    for (const k of keys) { if (done) S.day.checks[k] = { note, by: S.auth.name, at: new Date().toISOString() }; else delete S.day.checks[k]; }
+    render();
+  } catch (e) { if (!needLogin(e)) toast("Couldn't save"); }
+}
+
+function renderVeg() {
+  const V = S.V;
+  if (!V) { $("#sVeg").innerHTML = '<div class="card empty">Needs the stock check count and the Swords file for this day (Today tab).</div>'; return; }
+  const chips = [["action", "Needs action"], ["all", "All"], ["ordered", "Ordered today"]].concat(Object.keys(VEG).filter(k => V.counts[k]).map(k => [k, VEG[k] + " (" + V.counts[k] + ")"]));
+  let h = '<div class="card noprint"><div class="row"><h2 style="margin:0;flex:1">Veg order · ' + esc(nice(S.date)) + "</h2>" +
+    '<input type="search" id="vegQ" placeholder="Search product or code" value="' + esc(S.vegQ) + '" style="width:220px">' +
+    '<button class="btn sec" id="vegXl">Download Excel</button><button class="btn sec" onclick="print()">Print</button></div>' +
+    '<div class="chips">' + chips.map(c => '<span class="chip' + (S.vegFilter === c[0] ? " on" : "") + '" data-f="' + c[0] + '">' + esc(c[1]) + "</span>").join("") + "</div>" +
+    '<div class="small muted">' + (S.stock ? "Stock from the count of <b>" + esc(nice(S.stock.date) || "latest") + "</b>" + (S.stockSrc === "feed" ? " (automatic from the stock check app)" : " (uploaded file)") : "No stock count yet.") +
+    " · <b>Orders in</b> = everything on the Swords file for " + esc(nice(S.date)) + ". <b>Usually sells</b> = average of the last 8 " + esc(wdName(S.date)) + "s. <b>Suggested</b> = the bigger of the two, plus extra by how long it keeps (short +10%, medium +50%, long +100% of a usual day), minus what you have. Cases unless marked kg.</div></div>";
+  const q = S.vegQ.trim().toLowerCase();
+  const rows = V.rows.filter(r => (S.vegFilter === "all" ? true : S.vegFilter === "action" ? ["short", "topup", "weighed", "nocount"].includes(r.st) : S.vegFilter === "ordered" ? r.ordered > 0 : r.st === S.vegFilter) &&
+    (!q || (r.code + " " + r.desc).toLowerCase().includes(q)));
+  h += '<div class="card" style="padding:0;overflow-x:auto"><table><thead><tr><th>Status</th><th>Location</th><th>Code</th><th>Product</th><th class="n">Have</th><th class="n">Orders in</th><th class="n">Usually sells</th><th>Keeps</th><th class="n">Suggested</th><th class="n">Order</th></tr></thead><tbody>';
+  for (const r of rows) {
+    const unit = r.weighed ? " kg" : "";
+    h += "<tr><td><span class=\"tag " + r.st + '">' + VEG[r.st] + "</span></td><td>" + esc(r.loc) + "</td><td>" + esc(r.code) + "</td><td>" + esc(r.desc) +
+      ' <span class="small muted">' + esc(r.weighed ? "weighed" : (r.unit || r.size)) + "</span>" + (!r.onList ? '<div class="small muted">Not on the stock check list</div>' : "") + "</td>" +
+      '<td class="n">' + (r.stock === null ? "–" : fmt(r.avail) + unit) + haveNote(r) + '</td><td class="n">' + fmt(r.ordered) + (r.cust ? '<div class="small muted">' + r.cust + " cust.</div>" : "") + "</td>" +
+      '<td class="n">' + usualCell(r) + "</td>" +
+      "<td>" + '<select data-life="' + esc(r.code) + '">' + ["short", "medium", "long"].map(l => "<option" + (l === r.life ? " selected" : "") + ">" + l + "</option>").join("") + "</select></td>" +
+      '<td class="n">' + (r.suggest ? "<b>" + r.suggest + "</b>" : r.suggest === 0 ? "0" : "") + "</td>" +
+      '<td class="n"><input type="number" min="0" step="1" data-ord="' + esc(r.code) + '" value="' + (r.order === null || r.order === undefined ? "" : r.order) + '" placeholder="' + (r.suggest || "") + '"></td></tr>';
+  }
+  if (!rows.length) h += '<tr><td colspan="10" class="empty">Nothing here. 👍</td></tr>';
+  h += "</tbody></table></div>";
+  $("#sVeg").innerHTML = h;
+  $$("#sVeg [data-f]").forEach(c => c.onclick = () => { S.vegFilter = c.dataset.f; renderVeg(); });
+  const qi = $("#vegQ"); qi.oninput = () => { S.vegQ = qi.value; clearTimeout(S.qt); S.qt = setTimeout(() => { renderVeg(); const n = $("#vegQ"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+  $("#vegXl").onclick = exportVeg;
+  $$("#sVeg [data-life]").forEach(i => i.onchange = async () => {
+    const v = { short: 1, medium: 2, long: 3 }[i.value];
+    try { await api("POST", "/api/keep", { code: i.dataset.life, qty: v }); S.day.keep[i.dataset.life] = v; compute(); render(); toast("Saved: " + i.value); } catch (e) { if (!needLogin(e)) toast("Couldn't save"); }
+  });
+  $$("#sVeg [data-ord]").forEach(i => i.onchange = async () => {
+    try { await api("POST", "/api/order", { date: S.date, code: i.dataset.ord, qty: i.value }); if (i.value === "") delete S.day.orders[i.dataset.ord]; else S.day.orders[i.dataset.ord] = { qty: Number(i.value) }; compute(); toast("Order saved"); } catch (e) { if (!needLogin(e)) toast("Couldn't save"); }
+  });
+}
+
+async function renderSet() {
+  const box = $("#sSet");
+  if (S.auth.role !== "admin") { box.innerHTML = '<div class="card">Only an admin can change settings.</div>'; return; }
+  box.innerHTML = '<div class="card">Loading…</div>';
+  try {
+    const [st, us, lg] = await Promise.all([api("GET", "/api/settings"), api("GET", "/api/users"), api("GET", "/api/log")]);
+    let h = '<div class="card"><h2>Link to the stock check app</h2><p class="small muted">Paste the live CSV link for <b>counts</b> from the stock check app\'s Manager screen (the one you would use in Excel Data → From Web). The stock count then appears here automatically – nobody has to upload it.' +
+      (st.service_binding ? " ✅ Service binding STOCKCHECK is connected." : "") + '</p><div class="row"><input type="text" id="feed" style="flex:1;min-width:280px" value="' + esc(st.feed_url) + '" placeholder="https://oceanking-stockchecker…workers.dev/…csv?key=…"><button class="btn" id="feedSave">Save</button><button class="btn sec" id="feedTest">Test link</button></div><div class="small" id="feedMsg" style="margin-top:6px"></div></div>';
+    h += '<div class="card"><h2>Veg product groups in Swords</h2><p class="small muted">Products on the stock check list are always included. Products in these Swords "Group" numbers are added too, so you also see veg that isn\'t counted yet. Fresh produce is group 176 in today\'s file.</p><div class="row"><input type="text" id="groups" value="' + esc(st.veg_groups) + '" style="width:200px"><button class="btn" id="grpSave">Save</button></div></div>';
+    h += '<div class="card"><h2>People</h2><table><thead><tr><th>Name</th><th>Role</th><th></th></tr></thead><tbody>' + us.users.map(u => "<tr><td>" + esc(u.name) + "</td><td>" + esc(u.role) + '</td><td><button class="btn sm sec" data-pin="' + esc(u.name) + '">New PIN</button> ' + (u.name === S.auth.name ? "" : '<button class="btn sm danger" data-del="' + esc(u.name) + '">Remove</button>') + "</td></tr>").join("") + '</tbody></table>' +
+      '<div class="row" style="margin-top:10px"><input type="text" id="nuName" placeholder="Name"><input type="password" id="nuPin" placeholder="PIN (4–8 digits)" inputmode="numeric"><select id="nuRole"><option value="user">user</option><option value="admin">admin</option></select><button class="btn" id="nuAdd">Add person</button></div></div>';
+    h += '<div class="card"><h2>Activity</h2><table><tbody>' + (lg.log.map(l => '<tr><td class="small muted" style="white-space:nowrap">' + esc(niceTime(l.at)) + "</td><td>" + esc(l.by_name) + '</td><td class="small">' + esc(l.date ? nice(l.date) + " – " : "") + esc(l.what) + "</td></tr>").join("") || '<tr><td class="muted">Nothing yet</td></tr>') + "</tbody></table></div>";
+    box.innerHTML = h;
+    $("#feedSave").onclick = async () => { await api("POST", "/api/settings", { feed_url: $("#feed").value }); toast("Saved"); loadDay(); };
+    $("#feedTest").onclick = async () => {
+      const m = $("#feedMsg"); m.textContent = "Testing…";
+      await api("POST", "/api/settings", { feed_url: $("#feed").value });
+      const r = await api("GET", "/api/stock");
+      if (r.source === "feed") { const rows = normStock(parseCSV(r.text)); const p = rows && pickStock(rows, S.date); m.innerHTML = rows && rows.length ? '<span style="color:var(--green)">✅ Works. Found ' + rows.length + " count lines; using the count of " + esc(nice(p.date) || "latest") + " (" + p.rows.length + " lines).</span>" : '<span style="color:var(--red)">The link works but has no Code / Product count columns. Is it the counts link?</span>'; }
+      else m.innerHTML = '<span style="color:var(--red)">' + esc(r.error || "No link saved") + "</span>";
+    };
+    $("#grpSave").onclick = async () => { await api("POST", "/api/settings", { veg_groups: $("#groups").value }); toast("Saved"); loadDay(); };
+    $("#nuAdd").onclick = async () => { try { await api("POST", "/api/users", { action: "add", name: $("#nuName").value, pin: $("#nuPin").value, role: $("#nuRole").value }); toast("Added"); renderSet(); } catch (e) { toast(e.code === "BAD_PIN" ? "PIN must be 4 to 8 digits" : e.code === "EXISTS" ? "That name already exists" : "Couldn't add (" + e.code + ")"); } };
+    $$("#sSet [data-pin]").forEach(b => b.onclick = async () => { const p = prompt("New PIN for " + b.dataset.pin + " (4 to 8 digits):"); if (!p) return; try { await api("POST", "/api/users", { action: "pin", name: b.dataset.pin, pin: p }); toast("PIN changed"); } catch (e) { toast(e.code === "BAD_PIN" ? "PIN must be 4 to 8 digits" : "Couldn't change"); } });
+    $$("#sSet [data-del]").forEach(b => b.onclick = async () => { if (!confirm("Remove " + b.dataset.del + "?")) return; await api("POST", "/api/users", { action: "remove", name: b.dataset.del }); renderSet(); });
+  } catch (e) { if (!needLogin(e)) box.innerHTML = '<div class="card">Couldn\'t load settings (' + esc(e.code || e.message) + ")</div>"; }
+}
+
+/* ================= start-up ================= */
+async function start() {
+  ["#vSetup", "#vLogin", "#vApp"].forEach(s => $(s).classList.add("hidden"));
+  let st;
+  try { st = await api("GET", "/api/state"); } catch (e) { document.body.innerHTML = '<div class="center"><div class="card">Can\'t reach the app (' + esc(e.code || e.message) + "). If this is a new setup, check the D1 database is bound as DB.</div></div>"; return; }
+  if (!st.setup) { $("#vSetup").classList.remove("hidden"); return; }
+  if (!S.auth) {
+    $("#liName").innerHTML = st.names.map(n => "<option>" + esc(n) + "</option>").join("");
+    const last = lsGet("okrec.last"); if (last && st.names.includes(last)) $("#liName").value = last;
+    $("#vLogin").classList.remove("hidden"); $("#liPin").focus(); return;
+  }
+  $("#vApp").classList.remove("hidden");
+  $("#whoName").textContent = S.auth.name;
+  $("#tabSet").classList.toggle("hidden", S.auth.role !== "admin");
+  await loadDates();
+  if (!S.date) {
+    /* open on the delivery day John was last working on (latest DP/Swords upload), otherwise tomorrow */
+    const work = S.dates.filter(f => f.kind !== "stock").sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const tm = new Date(Date.now() + 86400000); const tomorrow = new Date(tm.getTime() - tm.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    S.date = work.length ? work[0].date : tomorrow;
+  }
+  $("#date").value = S.date;
+  await loadDay();
+}
+async function doLogin(name, pin, errEl) {
+  try { const r = await api("POST", "/api/login", { name, pin }); S.auth = r; lsSet("okrec.auth", r); lsSet("okrec.last", r.name); start(); }
+  catch (e) { $(errEl).textContent = e.code === "LOCKED" ? "Too many wrong PINs. Try again in 10 minutes." : e.code === "WRONG_PIN" ? "Wrong PIN" : "Couldn't log in (" + (e.code || e.message) + ")"; }
+}
+$("#liGo").onclick = () => doLogin($("#liName").value, $("#liPin").value, "#liErr");
+$("#liPin").onkeydown = e => { if (e.key === "Enter") $("#liGo").click(); };
+$("#suGo").onclick = async () => {
+  try { const r = await api("POST", "/api/setup", { name: $("#suName").value, pin: $("#suPin").value }); S.auth = r; lsSet("okrec.auth", r); lsSet("okrec.last", r.name); start(); }
+  catch (e) { $("#suErr").textContent = e.code === "BAD_PIN" ? "PIN must be 4 to 8 digits" : "Couldn't set up (" + (e.code || e.message) + ")"; }
+};
+$("#suPin").onkeydown = e => { if (e.key === "Enter") $("#suGo").click(); };
+$("#logout").onclick = async () => { try { await api("POST", "/api/logout"); } catch {} lsSet("okrec.auth", null); S.auth = null; S.date = null; start(); };
+$("#date").onchange = () => { if ($("#date").value) { S.date = $("#date").value; loadDay(); } };
+$$("#tabs button[data-v]").forEach(b => b.onclick = () => { S.view = b.dataset.v; render(); window.scrollTo(0, 0); });
+const setDet = on => { $("#tabs").classList.toggle("full", on); $("#detTog").textContent = on ? "Simple view ◂" : "Full detail ▸"; lsSet("okrec.full", on); if (!on && S.view !== "today") { S.view = "today"; render(); } };
+$("#detTog").onclick = () => setDet(!$("#tabs").classList.contains("full"));
+setDet(!!lsGet("okrec.full"));
+$("#fileIn").onchange = e => { const f = [...e.target.files]; e.target.value = ""; handleFiles(f); };
+S.auth = { token: "local", name: "Abhit (test)", role: "admin" };
+$("#logout").textContent = "Clear test data"; $("#logout").onclick = resetTest;
+start();
+</script>
+</body>
+</html>
